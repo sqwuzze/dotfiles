@@ -1,0 +1,61 @@
+* {
+    font-family: JetBrains Mono;
+    font-size: 13px;
+}
+
+window {
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 2px solid #555555;
+    border-radius: 0;
+}
+
+#input {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: none;
+    border-bottom: 2px solid #555555;
+    padding: 12px 16px;
+    margin: 0 auto;
+    width: 50%;
+}
+
+#input:focus {
+    outline: none;
+}
+
+#inner-box {
+    background-color: #2b2b2b;
+    margin: 0;
+    padding: 8px;
+}
+
+#outer-box {
+    background-color: #2b2b2b;
+    padding: 0;
+}
+
+#scroll {
+    background-color: #2b2b2b;
+}
+
+#text {
+    color: #ffffff;
+    padding: 4px 8px;
+}
+
+#entry {
+    padding: 6px 8px;
+}
+
+#entry:selected {
+    background-color: #444444;
+}
+
+#entry:selected #text {
+    color: #ffffff;
+}
+
+#img {
+    margin-right: 10px;
+}

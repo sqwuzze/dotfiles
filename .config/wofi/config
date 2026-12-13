@@ -1,0 +1,9 @@
+width=400
+height=400
+lines=10
+prompt=>
+font=JetBrains Mono 12
+allow_images=true
+location=top-left
+xoffset=10
+yoffset=20

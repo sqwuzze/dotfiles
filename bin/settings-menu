@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# =====================================================
+#  Центр настроек (TUI) для Sway
+#  Вызов: $mod+F2 или кнопка "Настройки" в drawer'е waybar
+#  Все инструменты лёгкие, фоновых процессов не плодят
+# =====================================================
+set -u
+
+WOFI=(wofi --dmenu)
+
+# ---------- Монитор: режимы и частота ----------
+monitor_menu() {
+    local outs out nout line res hzraw hzd tag lab sel i
+    local -a L=() C=()
+
+    outs=$(wlr-randr 2>/dev/null | sed -n 's/^\([A-Za-z0-9_-]*\) ".*/\1/p')
+    [ -z "$outs" ] && return 0
+
+    nout=$(printf '%s\n' "$outs" | wc -l)
+    if [ "$nout" -gt 1 ]; then
+        out=$(printf '%s\n' "$outs" | "${WOFI[@]}" --prompt "Монитор: ")
+        [ -z "$out" ] && return 0
+    else
+        out="$outs"
+    fi
+
+    while IFS= read -r line; do
+        res=${line%% px*}
+        hzraw=$(printf '%s' "$line" | grep -oE '[0-9]+(\.[0-9]+)? Hz' | cut -d' ' -f1)
+        tag=$(printf '%s' "$line" | grep -oE '\([^)]*\)' | tr -d '()')
+        hzd=$(awk -v h="$hzraw" 'BEGIN{x=h+0; if(x==int(x)) printf "%d",x; else printf "%g",x}')
+        lab="${res} @ ${hzd} Гц"
+        [ -n "$tag" ] && lab="${lab}  · ${tag}"
+        L+=("$lab")
+        C+=("${res}@${hzraw}")
+    done < <(wlr-randr --output "$out" 2>/dev/null | grep -E '^ +[0-9]+x[0-9]+ px' | sed 's/^ *//')
+
+    [ "${#L[@]}" -eq 0 ] && return 0
+
+    sel=$(printf '%s\n' "${L[@]}" | "${WOFI[@]}" --prompt "Режим ($out): ")
+    [ -z "$sel" ] && return 0
+
+    for i in "${!L[@]}"; do
+        if [ "${L[$i]}" = "$sel" ]; then
+            wlr-randr --output "$out" --mode "${C[$i]}"
+            return 0
+        fi
+    done
+}
+
+# ---------- Звук ----------
+sound_menu() {
+    if command -v pulsemixer >/dev/null 2>&1; then
+        foot -e pulsemixer
+    elif command -v alsamixer >/dev/null 2>&1; then
+        foot -e alsamixer
+    else
+        local sel
+        sel=$(printf '%s\n%s\n%s\n' "Громче на 5%" "Тихше на 5%" "Mute" | "${WOFI[@]}" --prompt "Звук: ")
+        case "$sel" in
+            "Громче"*) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ ;;
+            "Тихше"*)  wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+            "Mute"*)   wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+        esac
+    fi
+}
+
+# ---------- Яркость ----------
+brightness_menu() {
+    local cur max pct sel
+    cur=$(brightnessctl get 2>/dev/null || true)
+    max=$(brightnessctl max 2>/dev/null || true)
+    if ! [[ "$cur" =~ ^[0-9]+$ && "$max" =~ ^[0-9]+$ && "$max" -gt 0 ]]; then
+        # Десктопный монитор через DP — подсветки нет, brightnessctl бессилен
+        printf '%s\n' "Нет управляемой подсветки (десктопный монитор)" | "${WOFI[@]}" --prompt "Яркость: " >/dev/null 2>&1
+        return 0
+    fi
+    pct=$((cur * 100 / max))
+    sel=$(printf '%s\n%s\n' "Ярче на 10%  (сейчас ${pct}%)" "Темнее на 10%" | "${WOFI[@]}" --prompt "Яркость: ")
+    case "$sel" in
+        "Ярче"*)   brightnessctl set 10%+ ;;
+        "Темнее"*) brightnessctl set 10%- ;;
+    esac
+}
+
+# ---------- Горячие клавиши ----------
+hotkeys_menu() {
+    awk '
+      /^[[:space:]]*bindsym/ {
+        s = $0
+        sub(/^[[:space:]]*bindsym[[:space:]]+/, "", s)
+        sub(/^--[^[:space:]]+[[:space:]]+/, "", s)
+        gsub(/\$mod/, "Win", s)
+        gsub(/\$left/, "h", s)
+        gsub(/\$right/, "l", s)
+        gsub(/\$down/, "j", s)
+        gsub(/\$up/, "k", s)
+        gsub(/[[:space:]]+/, " ", s)
+        sub(/^ /, "", s); sub(/ $/, "", s)
+        print s
+      }' "$HOME/.config/sway/config" | "${WOFI[@]}" --prompt "Горячие клавиши (Esc — выход): " >/dev/null 2>&1
+}
+
+# ---------- Буфер обмена ----------
+clipboard_menu() {
+    if ! command -v cliphist >/dev/null 2>&1; then
+        printf '%s\n' "cliphist не найден" | "${WOFI[@]}" --prompt "Буфер обмена: " >/dev/null 2>&1
+        return 0
+    fi
+    cliphist list | "${WOFI[@]}" --prompt "Буфер обмена: " | cliphist decode | wl-copy
+}
+
+# ---------- Главное меню ----------
+main() {
+    local sel
+    sel=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' \
+        "Монитор — режимы и частота" \
+        "Звук — громкость" \
+        "Сеть — nmtui" \
+        "Яркость" \
+        "Bluetooth" \
+        "Скриншот в буфер" \
+        "Горячие клавиши" \
+        "Буфер обмена" \
+        | "${WOFI[@]}" --prompt "Настройки: ")
+    case "$sel" in
+        "Монитор"*)         monitor_menu ;;
+        "Звук"*)            sound_menu ;;
+        "Сеть"*)            foot -e nmtui ;;
+        "Яркость"*)         brightness_menu ;;
+        "Bluetooth"*)       foot -e bluetoothctl ;;
+        "Скриншот"*)        "$HOME/.config/sway/screenshot.sh" ;;
+        "Горячие клавиши"*) hotkeys_menu ;;
+        "Буфер обмена"*)    clipboard_menu ;;
+    esac
+}
+
+main "$@"

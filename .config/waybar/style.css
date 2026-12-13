@@ -1,0 +1,198 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Fira Code", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background: rgba(22, 22, 25, 0.95);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#clock {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 14px;
+    letter-spacing: 1px;
+}
+
+#language {
+    color: #cccccc;
+    padding: 0 12px;
+    font-weight: 600;
+}
+
+#custom-separator,
+#custom-separator-right,
+#custom-sep1,
+#custom-sep2,
+#custom-sep3,
+#custom-sep-power,
+#custom-sep-media,
+#custom-sep-ws {
+    color: rgba(255, 255, 255, 0.3);
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+#custom-arrow-top,
+#custom-arrow {
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+#custom-arrow-top:hover,
+#custom-arrow:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#custom-settings,
+#custom-shutdown,
+#custom-reboot,
+#custom-logout {
+    color: #cccccc;
+    padding: 0 14px;
+}
+
+#custom-settings:hover {
+    color: #ffffff;
+}
+
+#custom-shutdown:hover,
+#custom-reboot:hover,
+#custom-logout:hover {
+    color: #ff6b6b;
+}
+
+#custom-sep-drawer {
+    color: rgba(255, 255, 255, 0.3);
+    padding: 0 8px;
+}
+
+#custom-vesktop,
+#custom-files {
+    color: #cccccc;
+    padding: 0 12px;
+}
+
+#custom-vesktop:hover,
+#custom-files:hover {
+    color: #ffffff;
+}
+
+#custom-spinner {
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+#taskbar button {
+    background: transparent;
+    color: #cccccc;
+    padding: 0 10px;
+    border-bottom: 2px solid transparent;
+}
+
+#taskbar button.active {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+#taskbar button:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#custom-tasks {
+    color: #ffffff;
+    font-size: 16px;
+    padding: 0 14px;
+}
+
+#custom-ram,
+#custom-vram {
+    color: #ffffff;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#custom-ram.high {
+    color: #a5525e;
+}
+
+#tray {
+    padding: 0 10px;
+}
+
+#tray > widget {
+    color: #cccccc;
+}
+
+#workspaces button {
+    color: rgba(255, 255, 255, 0.35);
+    padding: 0 2px;
+    font-size: 11px;
+    background: transparent;
+    border: none;
+}
+
+#workspaces button.visible {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+#workspaces button.urgent {
+    color: #ff6b6b;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+#custom-media {
+    color: #cccccc;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+#custom-media.playing {
+    color: #ffffff;
+}
+
+#custom-media.paused {
+    color: #ffcc66;
+}
+
+#custom-media.none {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#pulseaudio {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#pulseaudio.muted {
+    color: #ff6b6b;
+}

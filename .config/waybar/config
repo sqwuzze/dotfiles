@@ -1,0 +1,238 @@
+[
+    {
+        "name": "top",
+        "layer": "top",
+        "position": "top",
+        "height": 30,
+        "clock": {
+            "format": "{:%H:%M:%S}",
+            "interval": 1
+        },
+        "modules-right": [
+            "custom/media",
+            "custom/sep-media",
+            "pulseaudio",
+            "custom/sep-power",
+            "group/power-drawer"
+        ],
+        "group/power-drawer": {
+            "orientation": "inherit",
+            "drawer": {
+                "transition-duration": 300,
+                "reveal-delay": 150,
+                "transition-left-to-right": false
+            },
+            "modules": [
+                "custom/arrow-top",
+                "custom/settings",
+                "custom/sep-drawer",
+                "custom/shutdown",
+                "custom/reboot",
+                "custom/logout"
+            ]
+        },
+        "custom/sep-power": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/sep-media": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/media": {
+            "exec": "$HOME/.config/waybar/media.sh",
+            "format": "{}",
+            "interval": 3,
+            "tooltip": true,
+            "on-click": "$HOME/.config/waybar/media.sh playpause",
+            "on-scroll-up": "$HOME/.config/waybar/media.sh next",
+            "on-scroll-down": "$HOME/.config/waybar/media.sh prev",
+            "return-type": "json"
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": " 0%",
+            "format-icons": {
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "on-click-right": "foot -e pulsemixer",
+            "tooltip-format": "{desc} — {volume}%"
+        },
+        "sway/workspaces": {
+            "disable-scroll": true,
+            "all-outputs": false,
+            "format": "{icon}",
+            "format-icons": {
+                "default": "●",
+                "1": "●",
+                "2": "●",
+                "3": "●",
+                "4": "●",
+                "5": "●",
+                "6": "●",
+                "7": "●",
+                "8": "●",
+                "9": "●",
+                "10": "●"
+            },
+            "persistent-workspaces": {
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "tooltip-format": "{name}",
+            "on-click": "activate"
+        },
+        "custom/arrow-top": {
+            "format": "⏻",
+            "tooltip": "Меню питания"
+        },
+        "custom/sep-drawer": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/settings": {
+            "format": "Настройки",
+            "tooltip": false,
+            "on-click": "$HOME/.local/bin/settings-menu"
+        },
+        "custom/shutdown": {
+            "format": "Выключение",
+            "tooltip": false,
+            "on-click": "swaynag -t warning -m 'Выключить компьютер?' -B 'Да, выключить' 'systemctl poweroff'"
+        },
+        "custom/reboot": {
+            "format": "Перезапуск",
+            "tooltip": false,
+            "on-click": "swaynag -t warning -m 'Перезагрузить компьютер?' -B 'Да, перезагрузить' 'systemctl reboot'"
+        },
+        "custom/logout": {
+            "format": "Выход",
+            "tooltip": false,
+            "on-click": "swaynag -t warning -m 'Выйти из Sway?' -B 'Да, выйти' 'swaymsg exit'"
+        },
+        "modules-left": [
+            "clock",
+            "custom/separator",
+            "sway/language",
+            "custom/separator-right",
+            "custom/vesktop",
+            "custom/files",
+            "custom/sep-ws",
+            "sway/workspaces"
+        ],
+        "custom/separator-right": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/separator": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/sep-ws": {
+            "format": "|",
+            "tooltip": false
+        },
+        "sway/language": {
+            "format": "{short}",
+            "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+        },
+        "custom/vesktop": {
+            "format": "◈",
+            "tooltip-format": "Vesktop",
+            "on-click": "vesktop"
+        },
+        "custom/files": {
+            "format": "▤",
+            "tooltip-format": "Проводник (Nautilus)",
+            "on-click": "nautilus"
+        }
+    },
+    {
+        "name": "bottom",
+        "layer": "top",
+        "position": "bottom",
+        "height": 40,
+        "modules-left": [
+            "custom/spinner",
+            "wlr/taskbar"
+        ],
+        "modules-right": [
+            "custom/tasks",
+            "custom/sep1",
+            "custom/ram",
+            "custom/sep2",
+            "custom/vram",
+            "custom/sep3",
+            "group/tray-drawer"
+        ],
+        "custom/spinner": {
+            "exec": "$HOME/.config/waybar/spinner.sh",
+            "format": "{}",
+            "tooltip": false,
+            "min-length": 3,
+            "align": 0.5
+        },
+        "wlr/taskbar": {
+            "format": "{icon}",
+            "icon-size": 24,
+            "tooltip-format": "{title}",
+            "on-click": "activate",
+            "on-click-middle": "close"
+        },
+        "custom/tasks": {
+            "format": "✦",
+            "tooltip": false,
+            "on-click": "foot -e btop"
+        },
+        "custom/sep1": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/ram": {
+            "exec": "$HOME/.config/waybar/ram.sh",
+            "format": "{}",
+            "interval": 2,
+            "return-type": "json"
+        },
+        "custom/sep2": {
+            "format": "|",
+            "tooltip": false
+        },
+        "custom/vram": {
+            "exec": "$HOME/.config/waybar/vram.sh",
+            "format": "{}",
+            "interval": 2
+        },
+        "custom/sep3": {
+            "format": "|",
+            "tooltip": false
+        },
+        "group/tray-drawer": {
+            "orientation": "inherit",
+            "drawer": {
+                "transition-duration": 300,
+                "click-to-reveal": true,
+                "transition-left-to-right": false
+            },
+            "modules": [
+                "custom/arrow",
+                "tray"
+            ]
+        },
+        "custom/arrow": {
+            "format": "◀",
+            "tooltip": "Системный трей"
+        },
+        "tray": {
+            "icon-size": 20,
+            "spacing": 10,
+            "show-passive-items": true
+        }
+    }
+]

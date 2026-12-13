@@ -1,0 +1,77 @@
+# CI: статические проверки конфигов и скриптов при каждом push/PR.
+#
+# Что проверяется:
+#   - shellcheck  — bash/sh-скрипты (install.sh, settings-menu, хуки sway/waybar);
+#   - fish -n     — синтаксис fish-конфигов (только парсинг, без запуска);
+#   - JSON        — валидность .config/waybar/config (строгий JSON);
+#   - sway -C     — валидность конфига официальным валидатором sway (не применяя его).
+#
+# Проверки статические: ничего не устанавливаются в систему и не запускается —
+# только парсинг/разбор файлов. Можно спокойно запускать на любом push.
+#
+# Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
+
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Не копить очереди: новый push в ту же ветку отменяет прошлый прогон.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Установить инструменты проверок (fish, sway, shellcheck)
+        run: sudo apt-get update -y && sudo apt-get install -y fish sway shellcheck
+
+      - name: shellcheck — bash/sh-скрипты
+        run: |
+          shellcheck \
+            install.sh \
+            bin/settings-menu \
+            .config/sway/clipboard.sh \
+            .config/sway/screenshot.sh \
+            .config/waybar/ram.sh \
+            .config/waybar/spinner.sh \
+            .config/waybar/vram.sh
+
+      - name: fish -n — синтаксис fish-конфигов
+        run: |
+          for f in \
+            .config/fish/config.fish \
+            .config/fish/colors.fish \
+            .config/fish/functions/fish_prompt.fish \
+            .config/fish/functions/unimatrix.fish; do
+            echo "checking $f"
+            fish -n "$f"
+          done
+
+      - name: waybar config — валидный JSON
+        run: python3 -m json.tool .config/waybar/config > /dev/null
+
+      - name: sway config — валиден (sway -C)
+        run: |
+          # sway -C требует XDG_RUNTIME_DIR, даже для одной лишь проверки конфига.
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          # На раннере нет GPU/TTY/logind-сессии: без headless-бэкенда sway -C
+          # падает на «Unable to create backend» ещё до разбора конфига
+          # (см. swaywm/sway#6803, #4691). Headless + software-рендер это обходят.
+          export WLR_BACKENDS=headless
+          export WLR_RENDERER=pixman
+          export WLR_LIBINPUT_NO_DEVICES=1
+          # `output * bg ~/.config/sway/wallpaper.png` при проверке реально
+          # открывает файл: указываем HOME на чек-аут, где ~/.config/sway/
+          # wallpaper.png существует (иначе ложная ошибка на строке с bg).
+          export HOME="$GITHUB_WORKSPACE"
+          sway -C -c .config/sway/config
