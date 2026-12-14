@@ -33,7 +33,8 @@ fuzzel, шрифты, скрипты и установщик.
 Там, где текст писал ИИ, в файле стоит пометка вида:
 `Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)`.
 Метки сейчас в: `.config/fish/*` (промпт, палитра, fastfetch, unimatrix),
-`README.md`, `docs/screenshare-flip-fix.md`, `install.sh` (доработки).
+`README.md`, `docs/screenshare-flip-fix.md`, `install.sh` (доработки),
+`scripts/fix-sway-nvidia.sh`.
 Остальные файлы — конфиги, которые автор собирал сам, тоже с помощью ИИ;
 на все они распространяется дисклеймер выше.
 
@@ -61,6 +62,7 @@ fuzzel, шрифты, скрипты и установщик.
 | `bin/settings-menu` | TUI-центр настроек: монитор (режим, герцовка, поворот), громкость и т.д. |
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
 | `install.sh` | установщик (см. ниже) |
+| `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
 
 ---
 
