@@ -18,7 +18,7 @@ README). Имена пакетов могут отличаться в вашей
 ## Шаг 0 — получить репозиторий
 
 ```bash
-git clone https://github.com/sqwuzze/sway-cachyos-rice ~/dotfiles
+git clone https://github.com/sqwuzze/sway-rice-dotfiles ~/dotfiles
 cd ~/dotfiles
 ```
 
