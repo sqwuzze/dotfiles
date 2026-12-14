@@ -1,6 +1,6 @@
 # dotfiles
 
-![CI](https://github.com/sqwuzze/dotfiles/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/sqwuzze/sway-cachyos-rice/actions/workflows/ci.yml/badge.svg)
 
 Рабочий стол на **sway** (Wayland): конфиги sway, waybar, fish, mako, wofi,
 fuzzel, шрифты, скрипты и установщик.
@@ -20,7 +20,7 @@ fuzzel, шрифты, скрипты и установщик.
 
 **Нужна помощь с установкой на свой дистрибутив?** Обратись к ИИ-ассистенту
 (Claude Code, ChatGPT и т.п.) и дай ему: полную ссылку на репозиторий
-(`https://github.com/sqwuzze/dotfiles`), точную версию своего дистрибутива
+(`https://github.com/sqwuzze/sway-cachyos-rice`), точную версию своего дистрибутива
 (например, вывод `cat /etc/os-release`) и полное объяснение задачи — что
 устанавливаешь, на каком шаге застрял, что показывает терминал. С этими
 данными ИИ подскажет, что делать именно на твоей системе; разделы этого
@@ -85,24 +85,24 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 **Способ 1 — одной командой (без git):** скопируйте и запустите
 
 ```bash
-curl -fsSL -o dotfiles-installer.sh https://github.com/sqwuzze/dotfiles/releases/latest/download/dotfiles-installer.sh && bash dotfiles-installer.sh
+curl -fsSL -o dotfiles-installer.sh https://github.com/sqwuzze/sway-cachyos-rice/releases/latest/download/dotfiles-installer.sh && bash dotfiles-installer.sh
 ```
 
 Инсталлятор сам скачает-распакует репозиторий в `~/.local/share/dotfiles`
 (**эту папку не удалять** — на неё симлинки конфиги) и запустит `install.sh`.
-Файл инсталлятора также лежит в [последнем релизе](https://github.com/sqwuzze/dotfiles/releases/latest)
+Файл инсталлятора также лежит в [последнем релизе](https://github.com/sqwuzze/sway-cachyos-rice/releases/latest)
 (кнопка *Assets*) — можно скачать его вручную и запустить `bash dotfiles-installer.sh`.
 Только посмотреть содержимое без установки: `bash dotfiles-installer.sh --extract-only`.
 
 **Способ 2 — git:**
 
 ```bash
-git clone https://github.com/sqwuzze/dotfiles ~/dotfiles
+git clone https://github.com/sqwuzze/sway-cachyos-rice ~/dotfiles
 cd ~/dotfiles && ./install.sh
 ```
 
 **Способ 3 — архив релиза:** скачайте `dotfiles-<версия>.tar.gz` из
-[релизов](https://github.com/sqwuzze/dotfiles/releases), распакуйте и
+[релизов](https://github.com/sqwuzze/sway-cachyos-rice/releases), распакуйте и
 запустите `./install.sh` в получившейся папке.
 
 Что делает `install.sh`:

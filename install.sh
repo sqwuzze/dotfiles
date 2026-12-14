@@ -4,7 +4,7 @@
 # Установщик дорабатывался с помощью Claude Code
 # (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
 #
-#   git clone https://github.com/sqwuzze/dotfiles ~/dotfiles
+#   git clone https://github.com/sqwuzze/sway-cachyos-rice ~/dotfiles
 #   cd ~/dotfiles && ./install.sh
 #
 # Идемпотентно: существующие конфиги бэкапятся, повторный запуск безопасен.
