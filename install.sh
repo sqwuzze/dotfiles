@@ -20,6 +20,8 @@ PKGS=(
     # Буфер обмена, скриншоты, инструменты sway
     wl-clipboard cliphist grim slurp
     brightnessctl wlr-randr wdisplays
+    # Блокировка экрана и сон (swayidle -> swaylock; обёртка .config/sway/idle.sh)
+    swaylock swayidle
     # Звук: PipeWire (waybar «pulseaudio» работает через pipewire-pulse)
     pipewire pipewire-alsa pipewire-pulse wireplumber
     # Сеть/Bluetooth
@@ -110,6 +112,22 @@ sudo systemctl enable bluetooth     2>/dev/null || true
 # PipeWire — пользовательские юниты; на свежих Arch включены по умолчанию,
 # enable ничего не сломает.
 systemctl --user enable pipewire pipewire-pulse wireplumber 2>/dev/null || true
+
+# --------------------------------------------- версия waybar (drawer'ы) ------
+# Панели используют drawer-группы (power-drawer/tray-drawer) — они требуют
+# waybar 0.15+. На старых версиях панель может не запуститься; обходной путь —
+# в docs/install-other-distros.md (раздел «Что может не работать»).
+if command -v waybar >/dev/null 2>&1; then
+    WB_VER=$(waybar --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1 || true)
+    if [ -n "$WB_VER" ]; then
+        LOWEST=$(printf '%s\n0.15\n' "$WB_VER" | sort -V | head -1)
+        if [ "$LOWEST" != "0.15" ]; then
+            echo "!! waybar $WB_VER старше 0.15: drawer-группы панелей требуют 0.15+ —"
+            echo "   панель может не запуститься. Обходной путь:"
+            echo "   docs/install-other-distros.md («Что может не работать»)."
+        fi
+    fi
+fi
 
 # --------------------------------------------- sway + проприетарный NVIDIA ---
 # sway 1.12+ ругается на проприетарный драйвер NVIDIA (nvidia-drm) ошибкой

@@ -196,3 +196,25 @@ window#waybar {
 #pulseaudio.muted {
     color: #ff6b6b;
 }
+
+#custom-battery {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0 12px;
+}
+
+#custom-battery.charging {
+    color: #ffcc66;
+}
+
+#custom-battery.low {
+    color: #ff6b6b;
+}
+
+#custom-battery.full {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#window {
+    color: #cccccc;
+    padding: 0 12px;
+}

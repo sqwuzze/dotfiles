@@ -45,8 +45,11 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 `README.md`, `docs/screenshare-flip-fix.md`, `docs/install-other-distros.md`,
 `install.sh` (доработки),
 `scripts/fix-sway-nvidia.sh`, `scripts/make-release.sh`,
-`.config/sway/config` (блок «Мониторы — автоматически» + `include config.local`),
-`bin/settings-menu` (поворот монитора).
+`.config/sway/config` (блоки «Мониторы — автоматически» + `include config.local`,
+«Idle configuration»),
+`bin/settings-menu` (поворот монитора),
+`docs/keybindings.md`, `.config/sway/idle.sh`, `.config/waybar/battery.sh`,
+`.editorconfig`.
 Остальные файлы — конфиги, которые автор собирал сам, тоже с помощью ИИ;
 на все они распространяется дисклеймер выше.
 
@@ -56,11 +59,13 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 
 | Путь | Что это |
 |---|---|
-| `.config/sway/config` | конфиг sway: хоткеи (`$mod+Return` — терминал, `$mod+d` — лаунчер, `$mod+F2` — центр настроек, `$mod+Shift+v` — история буфера, `Print` — скриншот), воркспейсы 1–10, отступы/рамки, автозапуск (waybar, mako, nm-applet, история буфера); привязок к конкретным мониторам нет — режимы/поворот задаются на живой сессии (`$mod+F2`) или в локальном `config.local` (см. «Кастомизация») |
+| `.config/sway/config` | конфиг sway: хоткеи (`$mod+Return` — терминал, `$mod+d` — лаунчер, `$mod+F2` — центр настроек, `$mod+Shift+x` — блокировка экрана, `$mod+Shift+v` — история буфера, `Print` — скриншот), воркспейсы 1–10, отступы/рамки, автозапуск (waybar, mako, nm-applet, история буфера, блокировка экрана); привязок к конкретным мониторам нет — режимы/поворот задаются на живой сессии (`$mod+F2`) или в локальном `config.local` (см. «Кастомизация») |
 | `.config/sway/screenshot.sh`, `clipboard.sh` | скриншот всего экрана в буфер обмена (grim + wl-copy) и история буфера (wofi-dmenu + cliphist) |
+| `.config/sway/idle.sh` | блокировка экрана и сон: swayidle (блокировка через 5 мин, мониторы гаснут через 10 мин); отключается файлом `~/.config/sway/no-idle.conf` |
 | `.config/sway/wallpaper.png` | обои (ставятся через `output * bg`) |
-| `.config/waybar/config`, `style.css` | две панели: верхняя (часы, раскладка, воркспейсы, медиа, громкость, кнопка питания в drawer) и нижняя (тасклист, RAM/VRAM, трей в drawer) |
+| `.config/waybar/config`, `style.css` | две панели: верхняя (часы, раскладка, воркспейсы, медиа, батарея*, громкость, заголовок окна по центру, кнопка питания в drawer) и нижняя (тасклист, RAM/VRAM, трей в drawer). *Модуль батареи на десктопе скрывается (`exec-if`) |
 | `.config/waybar/media.sh` | индикатор медиа через MPRIS (D-Bus, python Gio) — playerctl не нужен |
+| `.config/waybar/battery.sh` | модуль батареи для waybar (JSON: заряд, статус, класс цвета) |
 | `.config/waybar/ram.sh`, `vram.sh`, `spinner.sh` | модули RAM, VRAM (через `nvidia-smi`) и спиннер нижней панели |
 | `.config/fish/` | конфиг fish: зелёный powerline-промпт CachyOS + fastfetch при старте |
 | `.config/fish/colors.fish` | палитра промпта — четыре цвета из логотипа CachyOS |
@@ -74,9 +79,31 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 | `bin/settings-menu` | TUI-центр настроек: монитор (режим, герцовка, поворот), громкость и т.д. |
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
 | `docs/install-other-distros.md` | инструкция для новичков: установка на дистрибутивы кроме Arch/CachyOS (Ubuntu/Debian, Fedora, openSUSE) — пакеты, шрифт, конфиги, сервисы, NVIDIA, первый запуск |
+| `docs/keybindings.md` | полная таблица горячих клавиш: sway, спецклавиши, клики мыши по панелям waybar, блокировка экрана |
 | `install.sh` | установщик (см. ниже) |
 | `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
 | `scripts/make-release.sh` | сборка артефактов релиза из тега: `dotfiles-<версия>.tar.gz` + само-распаковывающийся `dotfiles-installer.sh` |
+
+---
+
+## ⌨️ Горячие клавиши
+
+**$mod** — клавиша Super/Win. Полная таблица (включая клики мыши по панелям
+и спецклавиши) — **[docs/keybindings.md](docs/keybindings.md)**.
+
+| Клавиши | Действие |
+|---|---|
+| `$mod+Return` | Терминал (foot) |
+| `$mod+d` | Лаунчер программ (wofi) |
+| `$mod+F2` | Центр настроек (монитор, громкость и т.д.) |
+| `$mod+Shift+x` | Заблокировать экран (swaylock) |
+| `$mod+Shift+c` / `$mod+Shift+e` | Перечитать конфиг / выход из sway |
+| `$mod+1`…`$mod+0` | Воркспейсы 1–10 (с `Shift` — перенести окно) |
+| `$mod+h/j/k/l` | Фокус (с `Shift` — переместить окно) |
+| `$mod+f` / `$mod+Shift+space` | Полноэкранный режим / плавающий режим |
+| `Print` | Скриншот в буфер обмена |
+| `$mod+Shift+v` | История буфера обмена |
+| `$mod+r` | Режим изменения размера |
 
 ---
 
@@ -184,7 +211,12 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
   строки, powerline-сегменты, рамка `━`.
 - **Панели** — `.config/waybar/config` (JSON): модули, drawer-группы,
   разделители; внешний вид — `style.css`.
-- **Хоткеи** — `.config/sway/config`, блок «Key bindings».
+- **Хоткеи** — `.config/sway/config`, блок «Key bindings» (полная таблица —
+  `docs/keybindings.md`).
+- **Блокировка экрана** — автозапуск через `.config/sway/idle.sh`
+  (swayidle + swaylock): блокировка через 5 минут простоя, мониторы гаснут
+  через 10 минут. Отключить автоматику: `touch ~/.config/sway/no-idle.conf`
+  и `$mod+Shift+c`. Ручная блокировка работает всегда: `$mod+Shift+x`.
 - **Монитор** — привязок к конкретным моделям в репозитории нет: sway сам
   берёт предпочтительный режим каждого выхода. Режим/частоту/поворот меняйте
   на живой сессии — `$mod+F2` → «Монитор» (или `wlr-randr` вручную). Чтобы
@@ -237,6 +269,7 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
 | вместо иконок □ и вопросики | не установлен JetBrains Mono Nerd Font (как поставить — `docs/install-other-distros.md`, шаг 2) |
 | `$mod+Shift+v` не открывает историю буфера | установлены ли `wl-clipboard`/`cliphist`; работает ли автозапуск `wl-paste --watch cliphist store` (блок `exec_always` в конфиге sway) |
 | `Print` не делает скриншот | установлен ли `grim`; есть ли `~/.config/sway/screenshot.sh` и бит +x |
+| `$mod+Shift+x` не блокирует экран | установлен ли `swaylock`; для автоблокировки дополнительно нужны `swayidle` и отсутствие файла `~/.config/sway/no-idle.conf` (он отключает только автоматику, ручная блокировка работает) |
 | fastfetch не появляется | он только в интерактивном fish: `if status is-interactive` в `~/.config/fish/config.fish` |
 | промпт сломался после обновления | снова запустить `./install.sh` — fish-файлы копируются пофайлово |
 | поворот/частота монитора не применились | проверить `wlr-randr` (имя выхода и текущий режим); постоянные настройки — в `~/.config/sway/config.local` (см. «Кастомизация»), живые — `$mod+F2` → «Монитор» |

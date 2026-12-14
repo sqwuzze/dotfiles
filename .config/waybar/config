@@ -11,9 +11,13 @@
         "modules-right": [
             "custom/media",
             "custom/sep-media",
+            "custom/battery",
             "pulseaudio",
             "custom/sep-power",
             "group/power-drawer"
+        ],
+        "modules-center": [
+            "sway/window"
         ],
         "group/power-drawer": {
             "orientation": "inherit",
@@ -62,6 +66,15 @@
             "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
             "on-click-right": "foot -e pulsemixer",
             "tooltip-format": "{desc} — {volume}%"
+        },
+        "custom/battery": {
+            "exec": "$HOME/.config/waybar/battery.sh",
+            "exec-if": "ls /sys/class/power_supply/BAT* >/dev/null 2>&1",
+            "interval": 10,
+            "tooltip": true
+        },
+        "sway/window": {
+            "max-length": 48
         },
         "sway/workspaces": {
             "disable-scroll": true,

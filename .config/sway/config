@@ -34,18 +34,15 @@ set $menu wofi --show drun --allow-images --location top-left --xoffset 20 --yof
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
-### Idle configuration
+### Idle configuration — блокировка экрана и сон мониторов
 #
-# Example configuration:
-#
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#          before-sleep 'swaylock -f -c 000000'
-#
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
+# 5 минут простоя -> блокировка экрана (swaylock), ещё 5 минут -> гасим
+# мониторы (любое движение — включаются обратно), перед сном -> блокировка.
+# Запускается обёрткой ~/.config/sway/idle.sh: если swayidle/swaylock не
+# установлены — ничего не происходит; чтобы полностью отключить
+# автоблокировку — создайте файл ~/.config/sway/no-idle.conf и перечитайте
+# конфиг ($mod+Shift+c). Ручная блокировка: $mod+Shift+x (см. Key bindings).
+exec_always sh -c 'pkill -x swayidle 2>/dev/null; exec $HOME/.config/sway/idle.sh'
 
 ### Input configuration
 #
@@ -93,6 +90,10 @@ set $menu wofi --show drun --allow-images --location top-left --xoffset 20 --yof
 
     # Exit sway (logs you out of your Wayland session)
     bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+    # Заблокировать экран (swaylock); автоблокировка и таймауты — см. idle.sh
+    # в блоке «Idle configuration» выше
+    bindsym --to-code $mod+Shift+x exec swaylock -f -c 161619
 #
 # Moving around:
 #

@@ -38,6 +38,7 @@ sudo apt install \
     sway waybar mako wofi fuzzel foot \
     wl-clipboard cliphist grim slurp \
     brightnessctl wlr-randr wdisplays \
+    swaylock swayidle \
     pipewire pipewire-alsa pipewire-pulse wireplumber \
     networkmanager network-manager-gnome bluez \
     xdg-desktop-portal xdg-desktop-portal-wlr xwayland \
@@ -53,6 +54,9 @@ sudo apt install \
   `wofi`/`fuzzel` — лаунчеры; `foot` — терминал;
 - `wl-clipboard` + `cliphist` — буфер обмена и его история (`$mod+Shift+v`);
   `grim` + `slurp` — скриншоты (`Print`);
+- `swaylock` + `swayidle` — блокировка экрана и сон: автоблокировка через
+  5 минут простоя (`$mod+Shift+x` — блокировка вручную). Отключить
+  автоблокировку: `touch ~/.config/sway/no-idle.conf`;
 - `wlr-randr`, `wdisplays`, `brightnessctl` — режимы/поворот монитора и
   подсветка (центр настроек `$mod+F2`);
 - стек `pipewire*` — звук; `networkmanager` + `network-manager-gnome` — иконка
@@ -78,6 +82,7 @@ sudo dnf install \
     sway waybar mako wofi fuzzel foot \
     wl-clipboard cliphist grim slurp \
     brightnessctl wlr-randr wdisplays \
+    swaylock swayidle \
     pipewire pipewire-alsa pipewire-pulse wireplumber \
     NetworkManager network-manager-applet bluez \
     xdg-desktop-portal xdg-desktop-portal-wlr xorg-x11-server-Xwayland \
@@ -242,6 +247,7 @@ drivers are not supported». Сам рабочий стол при этом ра
    - `$mod+Return` — терминал (foot);
    - `$mod+d` — лаунчер программ (wofi);
    - `$mod+F2` — центр настроек (монитор, громкость и т.д.);
+   - `$mod+Shift+x` — блокировка экрана (swaylock);
    - `$mod+Shift+v` — история буфера обмена;
    - `Print` — скриншот;
    - `$mod+Shift+e` — выход из sway (нужен swaynag, см. шаг 1).
