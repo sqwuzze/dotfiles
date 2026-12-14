@@ -60,8 +60,8 @@ fuzzel, шрифты, скрипты и установщик.
 | `.config/fish/fish_plugins` | плагины через fisher (`nvm.fish`, `fisher`) |
 | `.config/mako/config` | уведомления |
 | `.config/wofi/`, `.config/fuzzel/` | лаунчеры |
-| `.config/fontconfig/conf.d/60-voidstrap-segoe.conf` | подмена системного шрифта на шрифты из `fonts/` |
-| `fonts/voidstrap/` | Inter и Selawik (все начертания) |
+| `.config/fontconfig/conf.d/60-selawik-segoe.conf` | подмена Segoe UI на Selawik (правило fontconfig) |
+| `fonts/selawik/` | Selawik (все начертания) — открытый аналог Segoe UI |
 | `bin/settings-menu` | TUI-центр настроек: монитор (режим, герцовка, поворот), громкость и т.д. |
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
 | `docs/install-other-distros.md` | инструкция для новичков: установка на дистрибутивы кроме Arch/CachyOS (Ubuntu/Debian, Fedora, openSUSE) — пакеты, шрифт, конфиги, сервисы, NVIDIA, первый запуск |
@@ -103,7 +103,7 @@ cd ~/dotfiles && ./install.sh
 2. бэкапит существующие `~/.config/<имя>` в `*.bak-<дата>` и ставит симлинки
    на файлы из репозитория;
 3. копирует fish-конфиг (промпт + fastfetch) в `~/.config/fish` пофайлово;
-4. линкует `bin/settings-menu` в `~/.local/bin` и шрифты voidstrap в
+4. линкует `bin/settings-menu` в `~/.local/bin` и шрифт Selawik в
    `~/.local/share/fonts`;
 5. включает `NetworkManager`, `bluetooth` и пользовательские юниты PipeWire.
 

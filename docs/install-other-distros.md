@@ -141,8 +141,8 @@ rm JetBrainsMono.tar.xz
 fc-cache -f ~/.local/share/fonts
 ```
 
-Шрифт voidstrap (Inter/Selawik) из репозитория подключится на шаге 3 —
-его скачивать не нужно, он уже в `fonts/`.
+Шрифт Selawik из репозитория подключится на шаге 3 — его скачивать не
+нужно, он уже в `fonts/`.
 
 ---
 
@@ -173,7 +173,7 @@ done
 # скрипт настроек и шрифты
 mkdir -p ~/.local/bin ~/.local/share/fonts
 ln -sfn ~/dotfiles/bin/settings-menu ~/.local/bin/settings-menu
-ln -sfn ~/dotfiles/fonts/voidstrap ~/.local/share/fonts/voidstrap
+ln -sfn ~/dotfiles/fonts/selawik ~/.local/share/fonts/selawik
 fc-cache -f ~/.local/share/fonts
 ```
 
@@ -185,7 +185,7 @@ fc-cache -f ~/.local/share/fonts
 2. **второй цикл** — fish-конфиги копируются обычными файлами (комментарий
    в блоке объясняет, почему пофайлово);
 3. **третий блок** — `settings-menu` становится доступен как команда откуда
-   угодно, шрифты voidstrap подключаются к системным.
+   угодно, шрифт Selawik подключается к системным.
 
 ---
 

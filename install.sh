@@ -98,8 +98,8 @@ echo "==> ~/.local/bin/settings-menu"
 # ------------------------------------------------------------- шрифты ------
 
 mkdir -p "$HOME/.local/share/fonts"
-ln -sfn "$REPO/fonts/voidstrap" "$HOME/.local/share/fonts/voidstrap"
-echo "==> Шрифты voidstrap (Inter/Selawik) + fc-cache"
+ln -sfn "$REPO/fonts/selawik" "$HOME/.local/share/fonts/selawik"
+echo "==> Шрифт Selawik (замена Segoe UI) + fc-cache"
 command -v fc-cache >/dev/null && fc-cache -f "$HOME/.local/share/fonts" || true
 
 # ---------------------------------------------------------------- сервисы ---
