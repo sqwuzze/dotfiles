@@ -5,6 +5,8 @@
 Рабочий стол на **sway** (Wayland): конфиги sway, waybar, fish, mako, wofi,
 fuzzel, шрифты, скрипты и установщик.
 
+![Рабочий стол: sway, две панели waybar (верхняя и нижняя)](docs/images/desktop.png)
+
 ---
 
 ## ⚠️ Прочитай перед установкой
@@ -80,6 +82,7 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
 | `docs/install-other-distros.md` | инструкция для новичков: установка на дистрибутивы кроме Arch/CachyOS (Ubuntu/Debian, Fedora, openSUSE) — пакеты, шрифт, конфиги, сервисы, NVIDIA, первый запуск |
 | `docs/keybindings.md` | полная таблица горячих клавиш: sway, спецклавиши, клики мыши по панелям waybar, блокировка экрана |
+| `docs/images/desktop.png` | скриншот рабочего стола для этого README |
 | `install.sh` | установщик (см. ниже) |
 | `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
 | `scripts/make-release.sh` | сборка артефактов релиза из тега: `dotfiles-<версия>.tar.gz` + само-распаковывающийся `dotfiles-installer.sh` |
