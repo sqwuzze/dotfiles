@@ -49,7 +49,7 @@ echo "==> Собираю $INSTALLER"
 # Запуск:            bash dotfiles-installer.sh
 # Только распаковка: bash dotfiles-installer.sh --extract-only
 #
-# Архив репозитория приложен ниже строки __DOTFILES_PAYLOAD__ (base64).
+# Архив репозитория приложен ниже строки __DOTFILES_PAYLOAD__ (base64, gzip).
 # Файл не редактировать — правка сломает полезную нагрузку.
 # Не запускать через curl | bash: только скачать файл и запустить.
 #
@@ -64,7 +64,7 @@ fi
 
 echo "==> Распаковываю в $TARGET"
 mkdir -p "$TARGET"
-sed -n '/^__DOTFILES_PAYLOAD__$/,$p' "$0" | tail -n +2 | base64 -d | tar -x -C "$TARGET"
+sed -n '/^__DOTFILES_PAYLOAD__$/,$p' "$0" | tail -n +2 | base64 -d | tar -xz -C "$TARGET"
 
 if [ "$EXTRACT_ONLY" -eq 1 ]; then
     echo "==> Готово (только распаковка): $TARGET"
@@ -76,7 +76,7 @@ cd "$TARGET"
 exec ./install.sh
 __DOTFILES_PAYLOAD__
 HEADER
-    git -C "$REPO" archive --format=tar "refs/tags/$VERSION" | base64
+    git -C "$REPO" archive --format=tar.gz "refs/tags/$VERSION" | base64
 } > "$INSTALLER"
 chmod +x "$INSTALLER"
 
