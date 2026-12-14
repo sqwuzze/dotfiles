@@ -34,7 +34,7 @@ fuzzel, шрифты, скрипты и установщик.
 `Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)`.
 Метки сейчас в: `.config/fish/*` (промпт, палитра, fastfetch, unimatrix),
 `README.md`, `docs/screenshare-flip-fix.md`, `install.sh` (доработки),
-`scripts/fix-sway-nvidia.sh`.
+`scripts/fix-sway-nvidia.sh`, `scripts/make-release.sh`.
 Остальные файлы — конфиги, которые автор собирал сам, тоже с помощью ИИ;
 на все они распространяется дисклеймер выше.
 
@@ -63,15 +63,34 @@ fuzzel, шрифты, скрипты и установщик.
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
 | `install.sh` | установщик (см. ниже) |
 | `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
+| `scripts/make-release.sh` | сборка артефактов релиза из тега: `dotfiles-<версия>.tar.gz` + само-распаковывающийся `dotfiles-installer.sh` |
 
 ---
 
 ## Установка
 
+**Способ 1 — одной командой (без git):** скопируйте и запустите
+
+```bash
+curl -fsSL -o dotfiles-installer.sh https://github.com/sqwuzze/dotfiles/releases/latest/download/dotfiles-installer.sh && bash dotfiles-installer.sh
+```
+
+Инсталлятор сам скачает-распакует репозиторий в `~/.local/share/dotfiles`
+(**эту папку не удалять** — на неё симлинки конфиги) и запустит `install.sh`.
+Файл инсталлятора также лежит в [последнем релизе](https://github.com/sqwuzze/dotfiles/releases/latest)
+(кнопка *Assets*) — можно скачать его вручную и запустить `bash dotfiles-installer.sh`.
+Только посмотреть содержимое без установки: `bash dotfiles-installer.sh --extract-only`.
+
+**Способ 2 — git:**
+
 ```bash
 git clone https://github.com/sqwuzze/dotfiles ~/dotfiles
 cd ~/dotfiles && ./install.sh
 ```
+
+**Способ 3 — архив релиза:** скачайте `dotfiles-<версия>.tar.gz` из
+[релизов](https://github.com/sqwuzze/dotfiles/releases), распакуйте и
+запустите `./install.sh` в получившейся папке.
 
 Что делает `install.sh`:
 
