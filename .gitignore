@@ -4,3 +4,6 @@
 *~
 .DS_Store
 dist/
+# локальные машинно-зависимые настройки sway (режим/поворот монитора) —
+# подключаются из .config/sway/config через include, в git не нужны
+.config/sway/config.local

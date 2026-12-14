@@ -10,7 +10,7 @@ WOFI=(wofi --dmenu)
 
 # ---------- Монитор: режимы и частота ----------
 monitor_menu() {
-    local outs out nout line res hzraw hzd tag lab sel i
+    local outs out nout line res hzraw hzd tag lab sel i rot
     local -a L=() C=()
 
     outs=$(wlr-randr 2>/dev/null | sed -n 's/^\([A-Za-z0-9_-]*\) ".*/\1/p')
@@ -43,9 +43,24 @@ monitor_menu() {
     for i in "${!L[@]}"; do
         if [ "${L[$i]}" = "$sel" ]; then
             wlr-randr --output "$out" --mode "${C[$i]}"
-            return 0
+            break
         fi
     done
+
+    # Поворот — для физически перевёрнутого/повёрнутого монитора. Применяется
+    # сразу, но до перезагрузки: чтобы держалось всегда, добавьте строку
+    #   exec_always wlr-randr --output <имя> --transform <угол>
+    # в ~/.config/sway/config.local (файл не в git — см. README, «Кастомизация»).
+    # Esc — пропустить (оставить как есть).
+    rot=$(printf '%s\n%s\n%s\n%s\n' \
+        "Обычная (0°)" "90°" "180°" "270°" \
+        | "${WOFI[@]}" --prompt "Поворот ($out): ")
+    case "$rot" in
+        "Обычная"*) wlr-randr --output "$out" --transform 0   ;;
+        "90°"*)     wlr-randr --output "$out" --transform 90  ;;
+        "180°"*)    wlr-randr --output "$out" --transform 180 ;;
+        "270°"*)    wlr-randr --output "$out" --transform 270 ;;
+    esac
 }
 
 # ---------- Звук ----------
@@ -114,7 +129,7 @@ clipboard_menu() {
 main() {
     local sel
     sel=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' \
-        "Монитор — режимы и частота" \
+        "Монитор — режимы, частота, поворот" \
         "Звук — громкость" \
         "Сеть — nmtui" \
         "Яркость" \

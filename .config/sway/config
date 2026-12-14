@@ -246,10 +246,18 @@ exec sh -c 'hash dbus-update-activation-environment 2>/dev/null && dbus-update-a
 client.focused          #555555 #333333 #ffffff #555555 #555555
 client.unfocused        #333333 #222222 #888888 #333333 #333333
 client.focused_inactive #333333 #222222 #888888 #333333 #333333
-# --- монитор этого ПК. Чужим: смотрите `swaymsg -t get_outputs` и `wlr-randr`,
-# --- ставьте своё имя выхода/разрешение или удалите эти две строки.
-# output DP-1 transform 180
-output DP-1 mode 2560x1440@200Hz
+# Мониторы — автоматически: sway сам берёт предпочтительный режим (разрешение
+# и частоту) каждого подключённого выхода, привязок к конкретным моделям тут нет.
+# Поменять режим/частоту/поворот на живой сессии: $mod+F2 → «Монитор»
+# (wofi-меню поверх wlr-randr) или вручную:
+#   swaymsg -t get_outputs                        # имена выходов
+#   wlr-randr --output <имя> --mode 1920x1080@120Hz
+# Постоянные настройки конкретного ПК (частота, поворот физически перевёрнутого
+# монитора) — в ~/.config/sway/config.local: файл не в git, подключается в конце
+# конфига и переопределяет всё из этого. Пример содержимого:
+#   output <имя> mode 1920x1080@120Hz
+#   exec_always wlr-randr --output <имя> --transform 180
+# Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
 exec_always sh -c 'pkill waybar; waybar'
 output * bg ~/.config/sway/wallpaper.png fill
 exec nm-applet --indicator
@@ -269,5 +277,9 @@ bindsym Print exec ~/.config/sway/screenshot.sh
 
 # Буфер обмена: $mod+Shift+V (открыть историю)
 bindsym --to-code $mod+Shift+v exec $HOME/.config/sway/clipboard.sh
-# поворот монитора — для этого ПК (чужим: уберите или поправьте имя/угол)
-exec_always wlr-randr --output DP-1 --transform 180
+
+# Локальные переопределения этой машины (имя выхода, режим, частота, поворот —
+# см. комментарий «Мониторы — автоматически» выше). Файла может не быть: sway
+# молча игнорирует отсутствующий include (проверено sway -C). Файл в .gitignore,
+# в git не попадает — машинно-зависимое живёт отдельно от репозитория.
+include $HOME/.config/sway/config.local
