@@ -111,6 +111,26 @@ sudo systemctl enable bluetooth     2>/dev/null || true
 # enable ничего не сломает.
 systemctl --user enable pipewire pipewire-pulse wireplumber 2>/dev/null || true
 
+# --------------------------------------------- sway + проприетарный NVIDIA ---
+# sway 1.12+ при проприетарном драйвере NVIDIA (nvidia-drm) показывает ошибку
+# «Proprietary GPU drivers are not supported by sway» и требует
+# --unsupported-gpu или SWAY_UNSUPPORTED_GPU=true. Сам compositor на NVIDIA
+# работает нормально (главное — nvidia-drm.modeset=1), поэтому переменная
+# просто отключает это предупреждение. /etc/environment читает pam_env — он
+# есть в стеке PAM и у greetd, и у tty-логина, так что переменная доедет
+# до сессии. Блок идемпотентен.
+# Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
+
+if ! grep -q '^SWAY_UNSUPPORTED_GPU=' /etc/environment 2>/dev/null; then
+    echo "==> Добавляю SWAY_UNSUPPORTED_GPU=true в /etc/environment (sway + NVIDIA)"
+    sudo tee -a /etc/environment >/dev/null <<'EOF'
+
+# sway 1.12+ показывает ошибку о неподдерживаемых проприетарных драйверах
+# при NVIDIA (nvidia-drm); переменная отключает это предупреждение.
+SWAY_UNSUPPORTED_GPU=true
+EOF
+fi
+
 # ----------------------------------------------------------------- PATH ----
 
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
