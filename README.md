@@ -33,7 +33,8 @@ fuzzel, шрифты, скрипты и установщик.
 Там, где текст писал ИИ, в файле стоит пометка вида:
 `Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)`.
 Метки сейчас в: `.config/fish/*` (промпт, палитра, fastfetch, unimatrix),
-`README.md`, `docs/screenshare-flip-fix.md`, `install.sh` (доработки),
+`README.md`, `docs/screenshare-flip-fix.md`, `docs/install-other-distros.md`,
+`install.sh` (доработки),
 `scripts/fix-sway-nvidia.sh`, `scripts/make-release.sh`,
 `.config/sway/config` (блок «Мониторы — автоматически» + `include config.local`),
 `bin/settings-menu` (поворот монитора).
@@ -63,6 +64,7 @@ fuzzel, шрифты, скрипты и установщик.
 | `fonts/voidstrap/` | Inter и Selawik (все начертания) |
 | `bin/settings-menu` | TUI-центр настроек: монитор (режим, герцовка, поворот), громкость и т.д. |
 | `docs/screenshare-flip-fix.md` | фикс перевёрнутого экрана при шеринге на повёрнутом мониторе |
+| `docs/install-other-distros.md` | инструкция для новичков: установка на дистрибутивы кроме Arch/CachyOS (Ubuntu/Debian, Fedora, openSUSE) — пакеты, шрифт, конфиги, сервисы, NVIDIA, первый запуск |
 | `install.sh` | установщик (см. ниже) |
 | `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
 | `scripts/make-release.sh` | сборка артефактов релиза из тега: `dotfiles-<версия>.tar.gz` + само-распаковывающийся `dotfiles-installer.sh` |
@@ -129,88 +131,19 @@ cd ~/dotfiles && ./install.sh
 
 `install.sh` работает **только на Arch/CachyOS**: он проверяет наличие
 `pacman` и выходит с ошибкой, если того нет. На других дистрибутивах
-порядок тот же, но вручную — в три шага: пакеты → конфиги → сервисы.
+порядок тот же, но вручную: **пакеты → шрифт → конфиги → сервисы →
+первый запуск**.
+
+**Полная инструкция для новичков** — готовый команды-блоки для
+Ubuntu/Debian, Fedora, openSUSE (и остальных), установка Nerd Font, фикс
+NVIDIA и первый запуск из tty — в файле
+**[docs/install-other-distros.md](docs/install-other-distros.md)**.
 **Ничего из этого не тестировалось** (см. дисклеймер вверху).
 
-### Шаг 1 — пакеты
-
-Соответствие имён для основных дистрибутивов. Таблица — ориентир, а не
-гарантия: точные имена смотрите через `apt search <имя>` / `dnf search <имя>`
-в своей версии системы.
-
-| Arch (pacman) | Ubuntu/Debian (apt) | Fedora (dnf) |
-|---|---|---|
-| `sway` `waybar` `mako` `wofi` `fuzzel` `foot` | так же | так же |
-| `wl-clipboard` `cliphist` `grim` `slurp` | так же | так же |
-| `brightnessctl` `wlr-randr` `wdisplays` | так же | так же |
-| `pipewire` `pipewire-alsa` `pipewire-pulse` `wireplumber` | так же | так же |
-| `networkmanager` `bluez` | так же | так же |
-| `network-manager-applet` | `network-manager-gnome` | `network-manager-applet` |
-| `xdg-desktop-portal` `xdg-desktop-portal-wlr` | так же | так же |
-| `xorg-xwayland` | `xwayland` | `xorg-x11-server-Xwayland` |
-| `python-gobject` | `python3-gi` | `python3-gobject` |
-| `noto-fonts` `noto-fonts-cjk` `noto-fonts-emoji` | `fonts-noto` `fonts-noto-cjk` `fonts-noto-color-emoji` | `google-noto-*` (`dnf search noto`) |
-| `ttf-jetbrains-mono-nerd` | **нет в репозиториях**: скачайте [JetBrainsMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases) в `~/.local/share/fonts` | так же: официального пакета нет, качайте с GitHub releases |
-| `nautilus` `btop` `git` `unzip` `zip` | так же | так же |
-| `pulsemixer` | `pulsemixer` | **нет в официальных репозиториях**: snap или одиночный Python-файл с [GitHub](https://github.com/GeorgeFilipkin/pulsemixer) |
-
-### Шаг 2 — конфиги
-
-Ровно то же, что делает `install.sh`, только вручную (можно проще —
-копировать вместо симлинков, если не хотите связывать `~/.config`
-с клоном репозитория):
-
-```bash
-cd ~/dotfiles
-
-# конфиги: бэкап существующих + симлинки каталогов
-for cfg in sway waybar mako wofi fuzzel fontconfig; do
-    if [ -e ~/.config/$cfg ] && [ ! -L ~/.config/$cfg ]; then
-        mv ~/.config/$cfg ~/.config/$cfg.bak-$(date +%Y%m%d-%H%M%S)
-    fi
-    ln -sfn ~/dotfiles/.config/$cfg ~/.config/$cfg
-done
-
-# fish — пофайлово: в ~/.config/fish живут плагины fisher/nvm
-# и история шелла, подменять весь каталог нельзя
-mkdir -p ~/.config/fish/functions
-for f in config.fish colors.fish fish_plugins functions/fish_prompt.fish functions/unimatrix.fish; do
-    install -Dm644 ~/dotfiles/.config/fish/$f ~/.config/fish/$f
-done
-
-# скрипт настроек и шрифты
-mkdir -p ~/.local/bin ~/.local/share/fonts
-ln -sfn ~/dotfiles/bin/settings-menu ~/.local/bin/settings-menu
-ln -sfn ~/dotfiles/fonts/voidstrap ~/.local/share/fonts/voidstrap
-fc-cache -f ~/.local/share/fonts
-```
-
-### Шаг 3 — сервисы (одинаковы везде)
-
-```bash
-sudo systemctl enable --now NetworkManager bluetooth
-systemctl --user enable --now pipewire pipewire-pulse wireplumber
-```
-
-### Нюансы версий
-
-- **waybar 0.15+**: в конфиге используются drawer-группы — они требуют
-  свежего waybar. На старых дистрибутивах (например, Ubuntu 22.04/24.04)
-  панель может не запуститься: либо обновите waybar, либо уберите блоки
-  `drawer` из `.config/waybar/config`.
-- **sway**: нужна достаточно свежая версия. На NVIDIA с проприетарным
-  драйвером — `sway --unsupported-gpu`.
-- **fish**: ставится из репозитория любого дистрибутива (`apt install fish`
-  / `dnf install fish`); промпт и fastfetch заработают сразу.
-- **шрифты voidstrap** (Inter/Selawik) из репозиторов не ставятся — они
-  лежат в `fonts/` этого репозитория, шаг 2 их подключает.
-
-### Прочие дистрибутивы (openSUSE, Gentoo, NixOS, …)
-
-Принцип тот же: ищите пакеты через поиск вашего пакетного менеджера
-(большинство названий совпадают с Arch), конфиги копируйте вручную,
-сервисы — через `systemctl`. Какую-либо поддержку или тестирование
-на них нет — используйте на свой страх и риск.
+Главный подводный камень: в конфигах используются drawer-группы — нужен
+**waybar 0.15+**. На старых дистрибутивах (например, в Ubuntu 24.04 —
+waybar 0.9.24) панель может не запуститься; в инструкции описан обходной
+путь.
 
 ---
 
@@ -274,8 +207,9 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
   картинка будет перевёрнута. Подробно и варианты фикса:
   `docs/screenshare-flip-fix.md`.
 - **NVIDIA**: проприетарный драйвер официально не поддерживается sway. Если
-  система ругается — запускать `sway --unsupported-gpu`. Модуль waybar
-  `vram.sh` использует `nvidia-smi` (пакет `nvidia-utils`).
+  система ругается — разово `sway --unsupported-gpu`, а навсегда —
+  `scripts/fix-sway-nvidia.sh` (работает на любом дистрибутиве с PAM).
+  Модуль waybar `vram.sh` использует `nvidia-smi` (пакет `nvidia-utils`).
 - **Окружение systemd** импортируется инлайн в конфиге sway
   (`import-environment` + `dbus-update-activation-environment`) — нужно для
   порталов и шеринга экрана.
@@ -291,7 +225,7 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
 | sway не стартует из tty | на NVIDIA: `sway --unsupported-gpu`; смотреть вывод в терминале |
 | `sway -C` ругается, а sway при этом работает | валидатор может быть строже рантайма: sway стартовал и нормально работал с конфигом, который `sway -C` отвергал. Не надейся на снисходительность — почини конфиг, чтобы валидатор проходил |
 | waybar не запускается / панель пустая | запустить `waybar` в терминале — напечатает ошибку; drawer-модули требуют waybar 0.15+ |
-| вместо иконок □ и вопросики | не установлен JetBrains Mono Nerd Font (см. таблицу пакетов) |
+| вместо иконок □ и вопросики | не установлен JetBrains Mono Nerd Font (как поставить — `docs/install-other-distros.md`, шаг 2) |
 | `$mod+Shift+v` не открывает историю буфера | установлены ли `wl-clipboard`/`cliphist`; работает ли автозапуск `wl-paste --watch cliphist store` (блок `exec_always` в конфиге sway) |
 | `Print` не делает скриншот | установлен ли `grim`; есть ли `~/.config/sway/screenshot.sh` и бит +x |
 | fastfetch не появляется | он только в интерактивном fish: `if status is-interactive` в `~/.config/fish/config.fish` |
@@ -306,8 +240,10 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
 - **CachyOS** (Arch-based) — основной стенд: sway 1.12, waybar 0.15+,
   NVIDIA RTX 5070 Ti.
 - **Ubuntu** — историческая родина конфигов. Текущий `install.sh` — только
-  pacman (Arch/CachyOS); для Ubuntu и остальных дистрибутивов смотрите
-  раздел **[Установка на другие дистрибутивы](#установка-на-другие-дистрибутивы)**.
+  pacman (Arch/CachyOS); для Ubuntu и остальных дистрибутивов — раздел
+  **[Установка на другие дистрибутивы](#установка-на-другие-дистрибутивы)**
+  и подробная инструкция
+  [docs/install-other-distros.md](docs/install-other-distros.md).
 
 Другие дистрибутивы и железо **не тестировались**. См. дисклеймер вверху.
 
