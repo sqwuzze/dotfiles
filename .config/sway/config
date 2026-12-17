@@ -284,3 +284,7 @@ bindsym --to-code $mod+Shift+v exec $HOME/.config/sway/clipboard.sh
 # молча игнорирует отсутствующий include (проверено sway -C). Файл в .gitignore,
 # в git не попадает — машинно-зависимое живёт отдельно от репозитория.
 include $HOME/.config/sway/config.local
+
+# Waydroid — всегда во весь экран
+# Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
+for_window [app_id="Waydroid"] fullscreen enable
